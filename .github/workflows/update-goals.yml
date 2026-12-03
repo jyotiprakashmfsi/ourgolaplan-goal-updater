@@ -2,8 +2,8 @@ name: Update goals
 
 on:
   schedule:
-    # 13:00 UTC = 18:30 IST, Monday to Friday. Cron here is always UTC.
-    - cron: '0 13 * * 1-5'
+    - cron: '3 13 * * 1-5'    # daily run, 18:33 IST
+    - cron: '20 16 * * *'     # TEST: 21:50 IST today, remove after
   workflow_dispatch: # adds a "Run workflow" button for manual runs
 
 jobs:
