@@ -2,7 +2,7 @@ name: Update goals
 
 on:
   schedule:
-    - cron: '3 12 * * 1-5'    # daily run, 18:33 IST
+    - cron: '3 14 * * 1-5'    # daily run, 18:33 IST
   workflow_dispatch: # adds a "Run workflow" button for manual runs
 
 jobs:
