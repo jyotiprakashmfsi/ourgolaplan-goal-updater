@@ -1,0 +1,7 @@
+# Goals add-goals.js adds every working day. One per line, max 150 characters.
+# Goals already on the day's sheet are skipped.
+goals
+mails
+scrum
+issues
+client

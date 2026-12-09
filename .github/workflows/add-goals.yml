@@ -1,0 +1,36 @@
+name: Add goals
+
+# Triggered by cron-job.org through the GitHub API (and the "Run workflow" button).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (only list what would be added)'
+        type: boolean
+        default: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - run: npm install
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: node add-goals.js ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          GOALPLAN_USER: ${{ secrets.GOALPLAN_USER }}
+          GOALPLAN_PASS: ${{ secrets.GOALPLAN_PASS }}
+
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: add-goals-error-screenshot
+          path: add-goals-error.png

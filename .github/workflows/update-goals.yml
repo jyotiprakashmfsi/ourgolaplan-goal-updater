@@ -1,9 +1,13 @@
 name: Update goals
 
+# Triggered by cron-job.org through the GitHub API (and the "Run workflow" button).
 on:
-  schedule:
-    - cron: '3 13 * * 1-5'    # daily run, 18:33 IST
-  workflow_dispatch: # adds a "Run workflow" button for manual runs
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (only list what would be ticked)'
+        type: boolean
+        default: false
 
 jobs:
   update:
@@ -20,7 +24,7 @@ jobs:
 
       - run: npx playwright install --with-deps chromium
 
-      - run: node update-goals.js
+      - run: node update-goals.js ${{ inputs.dry_run && '--dry-run' || '' }}
         env:
           GOALPLAN_USER: ${{ secrets.GOALPLAN_USER }}
           GOALPLAN_PASS: ${{ secrets.GOALPLAN_PASS }}

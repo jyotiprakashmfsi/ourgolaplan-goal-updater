@@ -71,6 +71,16 @@ function isOnLeaveToday() {
     });
 }
 
+// GitHub can start scheduled runs late. If a late-night run slips past
+// midnight IST, the site would show the NEXT day's sheet, so skip instead.
+const istHour = Number(
+  new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false })
+) % 24;
+if (istHour < 6) {
+  console.log(`It's past midnight IST (hour ${istHour}), skipping so tomorrow's goals aren't ticked.`);
+  process.exit(0);
+}
+
 if (isOnLeaveToday()) {
   console.log('On leave today (leave.txt), skipping.');
   process.exit(0);
